@@ -23,7 +23,8 @@ ESP32 ve DHT22 ile ev sıcaklık ve nem ölçer. Değerler 1.54" OLED ekranda g�
 
 Dış ölçü 150 × 85 × 44 mm. Ekran ve sensör ölçüleri varsayımdır, baskıdan önce kendi parçalarınla karşılaştır. PLA, 0,2 mm katman, desteksiz.
 
-## Yapılacaklar
+## Web paneli
 
-- Ölçümleri Supabase'e kaydetmek
-- GitHub Pages üzerinde renkli, gece/gündüz temalı web paneli
+`index.html` GitHub Pages ile yayınlanır: https://mustafadmrkrn.github.io/mdhomeassist/
+
+Panel ölçümleri Supabase'teki `olcumler` tablosundan okur: anlık sıcaklık ve nem, 24 saat / 7 gün / 30 gün grafikleri ve son ölçümler. Saate göre gündüz ve gece teması otomatik değişir. ESP32 her 5 dakikada bir ölçümü aynı tabloya yazar.

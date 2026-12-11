@@ -7,8 +7,8 @@
 
 const char* WIFI_ADI   = "AG_ADIN";
 const char* WIFI_SIFRE = "AG_SIFREN";
-const char* SB_URL     = "";   // veritabani kurulunca
-const char* SB_KEY     = "";
+const char* SB_URL     = "https://jjvjqcfvqsdmmuaesdho.supabase.co";
+const char* SB_KEY     = "sb_publishable_e7NKsTflqWc7ttu3ZIM0pA_n91MYqkJ";
 
 DHT dht(4, DHT22);
 U8G2_SSD1309_128X64_NONAME0_F_HW_I2C ekran(U8G2_R0, U8X8_PIN_NONE);
@@ -27,6 +27,7 @@ bool gonder(float t, float n) {
   char veri[64];
   snprintf(veri, sizeof(veri), "{\"sicaklik\":%.1f,\"nem\":%.1f}", t, n);
   int kod = http.POST(veri);
+  Serial.printf("kayit yaniti: %d\n", kod);
   http.end();
   return kod == 201;
 }
