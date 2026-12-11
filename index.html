@@ -5,82 +5,142 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MD HOMES</title>
 <style>
-:root{--bg:#f7f1e5;--card:#fffbf2;--ink:#2a2733;--mut:#7d7666;--line:#eadfc8;--accent:#e58a12;--glow:#ffd98a}
-body.gece{--bg:#0d1325;--card:#161f38;--ink:#e9edf8;--mut:#8f9bbd;--line:#25304f;--accent:#8aa9ff;--glow:#31407a}
+/* ---- gökyüzü evrelerine göre tema ---- */
+body.faz-gunduz{--bg1:#6db8ff;--bg2:#f1f9ff;--ink:#14233b;--mut:#4b6283;--card:rgba(255,255,255,.66);--line:rgba(255,255,255,.8);--s1:#3a93ff;--s2:#8ccfff;--s3:#e4f5ff;--accent:#f59e0b;--gunesRenk:#ffc928;--yay:rgba(255,255,255,.65);--hill:#4f9a62;--hill2:#3b7f50;--ev:#f6ead6;--cati:#c0523a;--pencere:#8fcfff}
+body.faz-gece{--bg1:#040715;--bg2:#18234d;--ink:#eaf0ff;--mut:#9aa9d6;--card:rgba(16,24,54,.66);--line:rgba(140,165,240,.22);--s1:#040715;--s2:#0e1a44;--s3:#26376f;--accent:#8fabff;--gunesRenk:#ffc928;--yay:rgba(170,190,255,.4);--hill:#0b1230;--hill2:#070c22;--ev:#2a3157;--cati:#3b2a4a;--pencere:#ffd25e}
+body.faz-safak{--bg1:#8e9bff;--bg2:#ffd9bd;--ink:#2a2140;--mut:#6a5a7c;--card:rgba(255,255,255,.6);--line:rgba(255,255,255,.75);--s1:#4c5cc0;--s2:#ff9d7d;--s3:#ffe4b5;--accent:#ee6a35;--gunesRenk:#ffb23d;--yay:rgba(255,255,255,.6);--hill:#5a4a82;--hill2:#43376a;--ev:#f0dfd0;--cati:#a44a40;--pencere:#ffd25e}
+body.faz-aksam{--bg1:#b49af0;--bg2:#ffc7a2;--ink:#2d1a3b;--mut:#6f5578;--card:rgba(255,255,255,.58);--line:rgba(255,255,255,.72);--s1:#3a2a74;--s2:#e8557d;--s3:#ffb86a;--accent:#e0457b;--gunesRenk:#ff8a3d;--yay:rgba(255,255,255,.55);--hill:#4a3470;--hill2:#32224f;--ev:#efdccb;--cati:#8e3f52;--pencere:#ffd25e}
+
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);transition:background .4s,color .4s;min-height:100vh}
-body::before{content:"";position:fixed;inset:0;background:radial-gradient(900px 400px at 85% -10%,var(--glow),transparent 70%);opacity:.55;pointer-events:none}
-.sar{position:relative;max-width:1100px;margin:0 auto;padding:22px 16px 48px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
-h1{margin:0;font-size:28px;letter-spacing:.16em;font-weight:800}
-h1 span{color:var(--accent)}
-.sag{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:14px}
-#tema{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 13px;font-size:15px;cursor:pointer}
-.kartlar{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
-.kart{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;box-shadow:0 6px 24px rgba(0,0,0,.06)}
-.etiket{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);display:flex;justify-content:space-between;align-items:center}
-.durum{font-size:12px;letter-spacing:0;text-transform:none;padding:3px 10px;border-radius:999px;color:#fff;font-weight:600}
-.deger{font-size:58px;font-weight:800;line-height:1.05;margin-top:6px;font-variant-numeric:tabular-nums}
-.deger small{font-size:24px;font-weight:600;color:var(--mut);margin-left:3px}
-.alt{color:var(--mut);font-size:13px;margin-top:4px}
-.uyari{display:none;background:#f59e0b22;border:1px solid #f59e0b;color:var(--ink);border-radius:14px;padding:10px 14px;margin-bottom:14px;font-size:14px}
-.sekmeler{display:flex;gap:8px;margin:18px 0 12px}
-.sekmeler button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;font-size:14px;cursor:pointer}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:linear-gradient(165deg,var(--bg1),var(--bg2)) fixed;min-height:100vh}
+.kart{background:var(--card);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:24px;box-shadow:0 12px 34px rgba(0,0,0,.14)}
+
+.duzen{display:grid;grid-template-columns:340px 1fr;min-height:100vh}
+.sol{position:sticky;top:0;height:100vh;padding:20px 0 20px 20px;display:flex;flex-direction:column;gap:14px}
+.sag{padding:20px 26px 48px;width:100%;max-width:920px}
+
+.logo{padding:14px 20px;font-size:24px;font-weight:800;letter-spacing:.2em}
+.logo span{color:var(--accent)}
+.gokkart{padding:10px}
+.gok{position:relative;aspect-ratio:3/2;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,var(--s1),var(--s2) 62%,var(--s3))}
+.gok svg{position:absolute;inset:0;width:100%;height:100%}
+.yildiz{opacity:0;transition:opacity 1.5s}
+body.faz-gece .yildiz{opacity:1}
+.bilgi{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 6px 4px}
+.bilgi div{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--mut)}
+.bilgi b{font-size:17px;color:var(--ink);font-variant-numeric:tabular-nums}
+.saatkart{margin-top:auto;padding:18px 22px}
+.saat{font-size:56px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.saat small{font-size:22px;color:var(--mut);font-weight:600}
+.tarih{margin-top:8px;color:var(--mut);font-size:15px}
+
+.sekmeler{display:flex;gap:8px;margin:0 0 14px}
+.sekmeler button{border:1px solid var(--line);background:var(--card);backdrop-filter:blur(12px);color:var(--ink);border-radius:999px;padding:9px 18px;font-size:14px;cursor:pointer}
 .sekmeler button.aktif{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
-.grafik{margin-bottom:14px}
-.grafik h2{margin:0 0 10px;font-size:15px;color:var(--mut);font-weight:600;letter-spacing:.05em}
-.kutu{position:relative;height:290px}
-.bos{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:var(--mut);text-align:center;padding:20px}
+.uyari{display:none;background:rgba(245,158,11,.2);border:1px solid #f59e0b;border-radius:16px;padding:10px 14px;margin-bottom:14px;font-size:14px}
+.olcum{padding:20px 22px 14px;margin-bottom:14px}
+.ust{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:6px}
+.etiket{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.deger{font-size:64px;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
+.deger small{font-size:24px;font-weight:600;color:var(--mut);margin-left:4px}
+.sagbilgi{text-align:right;color:var(--mut);font-size:13px}
+.durum{display:inline-block;font-size:12px;padding:4px 12px;border-radius:999px;color:#fff;font-weight:700;margin-bottom:6px}
+.kutu{position:relative;height:250px}
+.bos{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:var(--mut);text-align:center}
 table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
 th{color:var(--mut);font-weight:600;text-align:left;font-size:13px;padding:6px 8px}
 td{padding:9px 8px;border-top:1px solid var(--line)}
-@media(max-width:600px){.deger{font-size:44px}h1{font-size:22px}.kutu{height:240px}}
+.baslik{margin:0 0 8px;font-size:14px;color:var(--mut);font-weight:600;letter-spacing:.08em}
+
+@media(max-width:860px){
+  .duzen{grid-template-columns:1fr}
+  .sol{position:relative;height:auto;padding:16px 16px 0}
+  .saatkart{margin-top:0}
+  .sag{padding:14px 16px 40px}
+  .deger{font-size:50px}
+  .kutu{height:220px}
+}
 </style>
 </head>
-<body>
-<div class="sar">
-  <header>
-    <h1>MD <span>HOMES</span></h1>
-    <div class="sag"><span id="saat"></span><button id="tema" title="Tema">☀️</button></div>
-  </header>
+<body class="faz-gece">
+<div class="duzen">
 
-  <div class="uyari" id="uyari"></div>
+  <aside class="sol">
+    <div class="kart logo">MD <span>HOMES</span></div>
 
-  <div class="kartlar">
-    <div class="kart">
-      <div class="etiket">Sıcaklık <span class="durum" id="durum"></span></div>
-      <div class="deger"><span id="sic">--</span><small>°C</small></div>
-      <div class="alt" id="zaman">Veri bekleniyor</div>
+    <div class="kart gokkart">
+      <div class="gok">
+        <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="parla"><stop offset="0" stop-color="var(--gunesRenk)" stop-opacity=".85"/><stop offset="1" stop-color="var(--gunesRenk)" stop-opacity="0"/></radialGradient>
+            <mask id="hilal"><rect x="-20" y="-20" width="40" height="40" fill="white"/><circle cx="5" cy="-3" r="8.5" fill="black"/></mask>
+          </defs>
+          <g id="yildizlar" class="yildiz"></g>
+          <path d="M35 150 A115 115 0 0 1 265 150" fill="none" stroke="var(--yay)" stroke-width="1.5" stroke-dasharray="3 5"/>
+          <g id="gunes"><circle r="28" fill="url(#parla)"/><circle r="11" fill="var(--gunesRenk)"/></g>
+          <g id="ay"><circle r="22" fill="#cfd8ff" opacity=".16"/><circle r="10" fill="#f6f1d9" mask="url(#hilal)"/></g>
+          <path d="M0 168 Q50 138 110 160 T215 156 T300 148 V200 H0Z" fill="var(--hill)"/>
+          <g transform="translate(226,156)">
+            <polygon points="-3,-15 13,-30 29,-15" fill="var(--cati)"/>
+            <rect x="0" y="-15" width="26" height="15" fill="var(--ev)"/>
+            <rect x="9" y="-11" width="8" height="8" fill="var(--pencere)"/>
+          </g>
+          <path d="M0 184 Q70 160 140 178 T300 172 V200 H0Z" fill="var(--hill2)"/>
+        </svg>
+      </div>
+      <div class="bilgi">
+        <div>🌅 Gün doğumu<b id="dogum">--:--</b></div>
+        <div>🌇 Gün batımı<b id="batim">--:--</b></div>
+        <div>⏳ Gün uzunluğu<b id="uzunluk">--</b></div>
+        <div><span id="mevsimIkon">❄️</span> Mevsim<b id="mevsim">--</b></div>
+      </div>
     </div>
-    <div class="kart">
-      <div class="etiket">Nem</div>
-      <div class="deger"><span id="nem">--</span><small>%</small></div>
-      <div class="alt" id="zaman2">&nbsp;</div>
+
+    <div class="kart saatkart">
+      <div class="saat"><span id="hm">--:--</span><small id="sn">:--</small></div>
+      <div class="tarih" id="tarih">&nbsp;</div>
     </div>
-  </div>
+  </aside>
 
-  <div class="sekmeler" id="sekmeler">
-    <button data-s="24" class="aktif">24 Saat</button>
-    <button data-s="168">7 Gün</button>
-    <button data-s="720">30 Gün</button>
-  </div>
+  <main class="sag">
+    <div class="uyari" id="uyari"></div>
 
-  <div class="kart grafik">
-    <h2>SICAKLIK (°C)</h2>
-    <div class="kutu"><canvas id="gSic"></canvas><div class="bos" id="bos1">Bu aralıkta henüz ölçüm yok</div></div>
-  </div>
-  <div class="kart grafik">
-    <h2>NEM (%)</h2>
-    <div class="kutu"><canvas id="gNem"></canvas><div class="bos" id="bos2">Bu aralıkta henüz ölçüm yok</div></div>
-  </div>
+    <div class="sekmeler" id="sekmeler">
+      <button data-s="24" class="aktif">24 Saat</button>
+      <button data-s="168">7 Gün</button>
+      <button data-s="720">30 Gün</button>
+    </div>
 
-  <div class="kart">
-    <h2 style="margin:0 0 8px;font-size:15px;color:var(--mut);font-weight:600;letter-spacing:.05em">SON ÖLÇÜMLER</h2>
-    <table>
-      <thead><tr><th>Tarih</th><th>Saat</th><th>Sıcaklık</th><th>Nem</th></tr></thead>
-      <tbody id="tablo"><tr><td colspan="4" style="color:var(--mut)">Yükleniyor...</td></tr></tbody>
-    </table>
-  </div>
+    <section class="kart olcum">
+      <div class="ust">
+        <div>
+          <div class="etiket">Sıcaklık</div>
+          <div class="deger"><span id="sic">--</span><small>°C</small></div>
+        </div>
+        <div class="sagbilgi"><span class="durum" id="durum">&nbsp;</span><div id="zaman">Veri bekleniyor</div></div>
+      </div>
+      <div class="kutu"><canvas id="gSic"></canvas><div class="bos" id="bos1">Bu aralıkta henüz ölçüm yok</div></div>
+    </section>
+
+    <section class="kart olcum">
+      <div class="ust">
+        <div>
+          <div class="etiket">Nem</div>
+          <div class="deger"><span id="nem">--</span><small>%</small></div>
+        </div>
+        <div class="sagbilgi" id="zaman2">&nbsp;</div>
+      </div>
+      <div class="kutu"><canvas id="gNem"></canvas><div class="bos" id="bos2">Bu aralıkta henüz ölçüm yok</div></div>
+    </section>
+
+    <section class="kart olcum">
+      <h2 class="baslik">SON ÖLÇÜMLER</h2>
+      <table>
+        <thead><tr><th>Tarih</th><th>Saat</th><th>Sıcaklık</th><th>Nem</th></tr></thead>
+        <tbody id="tablo"><tr><td colspan="4" style="color:var(--mut)">Yükleniyor...</td></tr></tbody>
+      </table>
+    </section>
+  </main>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
@@ -88,31 +148,104 @@ td{padding:9px 8px;border-top:1px solid var(--line)}
 const API = "https://jjvjqcfvqsdmmuaesdho.supabase.co/rest/v1/olcumler";
 const KEY = "sb_publishable_e7NKsTflqWc7ttu3ZIM0pA_n91MYqkJ";
 const TZ = "Europe/Istanbul";
-const SOGUK = "#3b82f6", IYI = "#22a06b", SICAK = "#f97316", NEMR = "#06b6d4";
-let saatAraligi = 24, manuel = null, grafikler = {};
+// Gün doğumu ve batımı için konum (İstanbul). Başka şehir için değiştir.
+const ENLEM = 41.01, BOYLAM = 28.98;
+const SOGUK = "#3b82f6", IYI = "#16a34a", SICAK = "#f97316";
+let saatAraligi = 24, faz = "", grafikler = {};
 
 const fTarih = new Intl.DateTimeFormat("tr-TR", {timeZone: TZ, day: "2-digit", month: "2-digit", year: "numeric"});
 const fSaat  = new Intl.DateTimeFormat("tr-TR", {timeZone: TZ, hour: "2-digit", minute: "2-digit"});
+const fSaniye = new Intl.DateTimeFormat("tr-TR", {timeZone: TZ, hour: "2-digit", minute: "2-digit", second: "2-digit"});
 const fKisa  = new Intl.DateTimeFormat("tr-TR", {timeZone: TZ, day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"});
 const fTam   = new Intl.DateTimeFormat("tr-TR", {timeZone: TZ, day: "2-digit", month: "long", hour: "2-digit", minute: "2-digit"});
+const fUzun  = new Intl.DateTimeFormat("tr-TR", {timeZone: TZ, weekday: "long", day: "numeric", month: "long", year: "numeric"});
+const fParca = new Intl.DateTimeFormat("en-CA", {timeZone: TZ, year: "numeric", month: "numeric", day: "numeric"});
 const renk = t => t < 17 ? SOGUK : t < 26 ? IYI : SICAK;
 const etiket = t => t < 17 ? "Soğuk" : t < 26 ? "İyi" : "Sıcak";
 
-function geceMi() {
-  const h = +new Intl.DateTimeFormat("en-GB", {timeZone: TZ, hour: "2-digit", hourCycle: "h23"}).format(new Date());
-  return h < 7 || h >= 19;
+/* ---- güneş hesabı (NOAA) ---- */
+function gunesZamanlari(ms) {
+  const p = Object.fromEntries(fParca.formatToParts(new Date(ms)).map(x => [x.type, +x.value]));
+  const gece0 = Date.UTC(p.year, p.month - 1, p.day);
+  const gun = Math.round((gece0 - Date.UTC(p.year, 0, 0)) / 864e5);
+  const r = Math.PI / 180, g = 2 * Math.PI / 365 * (gun - 1);
+  const eq = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
+  const d = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+  let c = Math.cos(90.833 * r) / (Math.cos(ENLEM * r) * Math.cos(d)) - Math.tan(ENLEM * r) * Math.tan(d);
+  c = Math.max(-1, Math.min(1, c));
+  const ha = Math.acos(c) / r, ogle = 720 - 4 * BOYLAM - eq;
+  return {dogum: gece0 + (ogle - 4 * ha) * 6e4, batim: gece0 + (ogle + 4 * ha) * 6e4};
 }
-function boya(o) {
-  const g = document.body.classList.contains("gece");
-  ["x", "y"].forEach(a => { o.scales[a].grid = {color: g ? "#25304f" : "#eadfc8"}; o.scales[a].ticks.color = g ? "#8f9bbd" : "#7d7666"; });
+function mevsimBul(ms) {
+  const ay = +new Intl.DateTimeFormat("en-GB", {timeZone: TZ, month: "numeric"}).format(new Date(ms));
+  if (ay === 12 || ay <= 2) return ["❄️", "Kış"];
+  if (ay <= 5) return ["🌸", "İlkbahar"];
+  if (ay <= 8) return ["☀️", "Yaz"];
+  return ["🍂", "Sonbahar"];
 }
-function temaUygula() {
-  const g = manuel === null ? geceMi() : manuel;
-  document.body.classList.toggle("gece", g);
-  document.getElementById("tema").textContent = g ? "🌙" : "☀️";
-  Object.values(grafikler).forEach(c => { boya(c.options); c.update("none"); });
+function fazBul(simdi, z) {
+  const k = 45 * 60000;
+  if (Math.abs(simdi - z.dogum) < k) return "safak";
+  if (Math.abs(simdi - z.batim) < k) return "aksam";
+  return simdi > z.dogum && simdi < z.batim ? "gunduz" : "gece";
 }
-document.getElementById("tema").onclick = () => { manuel = !document.body.classList.contains("gece"); temaUygula(); };
+const yayNokta = f => ({x: 150 - 115 * Math.cos(Math.PI * f), y: 150 - 115 * Math.sin(Math.PI * f)});
+
+function yildizlariCiz() {
+  let s = 7, h = "";
+  const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 46; i++) h += `<circle cx="${(rnd() * 300).toFixed(1)}" cy="${(rnd() * 135).toFixed(1)}" r="${(0.5 + rnd() * 0.9).toFixed(1)}" fill="#fff" opacity="${(0.4 + rnd() * 0.6).toFixed(2)}"/>`;
+  document.getElementById("yildizlar").innerHTML = h;
+}
+
+function gokGuncelle() {
+  const simdi = Date.now(), z = gunesZamanlari(simdi);
+  const yeni = fazBul(simdi, z);
+  if (yeni !== faz) { faz = yeni; document.body.className = "faz-" + faz; renkleriYenile(); }
+
+  const gunes = document.getElementById("gunes"), ay = document.getElementById("ay");
+  if (simdi > z.dogum && simdi < z.batim) {
+    const p = yayNokta((simdi - z.dogum) / (z.batim - z.dogum));
+    gunes.setAttribute("transform", `translate(${p.x.toFixed(1)},${p.y.toFixed(1)})`);
+    gunes.style.display = ""; ay.style.display = "none";
+  } else {
+    let bas, son;
+    if (simdi >= z.batim) { bas = z.batim; son = z.dogum + 864e5; } else { bas = z.batim - 864e5; son = z.dogum; }
+    const p = yayNokta(Math.min(1, Math.max(0, (simdi - bas) / (son - bas))));
+    ay.setAttribute("transform", `translate(${p.x.toFixed(1)},${p.y.toFixed(1)})`);
+    ay.style.display = ""; gunes.style.display = "none";
+  }
+  document.getElementById("dogum").textContent = fSaat.format(new Date(z.dogum));
+  document.getElementById("batim").textContent = fSaat.format(new Date(z.batim));
+  const dk = Math.round((z.batim - z.dogum) / 60000);
+  document.getElementById("uzunluk").textContent = Math.floor(dk / 60) + " sa " + (dk % 60) + " dk";
+  const [ik, ad] = mevsimBul(simdi);
+  document.getElementById("mevsimIkon").textContent = ik;
+  document.getElementById("mevsim").textContent = ad;
+
+  const t = fSaniye.format(new Date(simdi));
+  document.getElementById("hm").textContent = t.slice(0, 5);
+  document.getElementById("sn").textContent = t.slice(5);
+  document.getElementById("tarih").textContent = fUzun.format(new Date(simdi));
+}
+
+/* ---- grafikler ---- */
+function boya(o, c) {
+  const g = document.body.classList.contains("faz-gece");
+  const cizgi = g ? "rgba(140,165,240,.16)" : "rgba(20,35,59,.10)", yazi = g ? "#9aa9d6" : "#4b6283";
+  ["x", "y"].forEach(a => { o.scales[a].grid = {color: cizgi}; o.scales[a].ticks.color = yazi; });
+  if (c && c.canvas.id === "gNem") c.data.datasets[0].borderColor = c.data.datasets[0].backgroundColor = g ? "#22d3ee" : "#0891b2";
+}
+function renkleriYenile() { Object.values(grafikler).forEach(c => { boya(c.options, c); c.update("none"); }); }
+
+Chart.register({id: "esikler", afterDatasetsDraw(c) {
+  if (c.canvas.id !== "gSic") return;
+  const {ctx, chartArea: a, scales: {y}} = c;
+  ctx.save(); ctx.setLineDash([5, 5]); ctx.lineWidth = 1; ctx.globalAlpha = .5;
+  [17, 26].forEach(v => { const py = y.getPixelForValue(v); if (py < a.top || py > a.bottom) return;
+    ctx.strokeStyle = renk(v); ctx.beginPath(); ctx.moveTo(a.left, py); ctx.lineTo(a.right, py); ctx.stroke(); });
+  ctx.restore();
+}});
 
 async function getir(sorgu, sayfali) {
   const bas = {apikey: KEY};
@@ -127,25 +260,23 @@ async function getir(sorgu, sayfali) {
   return hepsi;
 }
 
-function grafikCiz(id, bosId, nokta, bas, son, renkFn, sabitRenk, aralik) {
-  const bos = document.getElementById(bosId);
-  bos.style.display = nokta.length ? "none" : "flex";
-  const veri = {datasets: [{data: nokta, borderWidth: 2.5, pointRadius: nokta.length < 60 ? 3 : 0, pointHoverRadius: 5, tension: .3,
-    borderColor: sabitRenk || "#999", backgroundColor: sabitRenk || "#999",
+function grafikCiz(id, bosId, nokta, bas, son, renkFn, aralik) {
+  document.getElementById(bosId).style.display = nokta.length ? "none" : "flex";
+  const veri = {datasets: [{data: nokta, borderWidth: 2.6, pointRadius: nokta.length < 60 ? 3 : 0, pointHoverRadius: 5, tension: .3,
+    borderColor: "#0891b2", backgroundColor: "#0891b2",
     segment: renkFn ? {borderColor: c => renkFn(c.p1.parsed.y)} : undefined,
-    pointBackgroundColor: renkFn ? (c => renkFn(c.parsed ? c.parsed.y : 0)) : sabitRenk}]};
+    pointBackgroundColor: renkFn ? (c => renkFn(c.parsed ? c.parsed.y : 0)) : undefined}]};
   const secenek = {responsive: true, maintainAspectRatio: false, animation: false, interaction: {mode: "nearest", axis: "x", intersect: false},
     plugins: {legend: {display: false}, tooltip: {callbacks: {
       title: i => fTam.format(new Date(i[0].parsed.x)),
       label: i => " " + i.parsed.y.toFixed(1) + (id === "gSic" ? " °C" : " %")}}},
     scales: {x: {type: "linear", min: bas, max: son, ticks: {maxTicksLimit: 6, maxRotation: 0,
         callback: v => aralik <= 24 ? fSaat.format(new Date(v)) : fKisa.format(new Date(v))}},
-      y: {grace: "10%", ticks: {callback: v => v}}}};
+      y: {grace: "10%", ticks: {}}}};
   boya(secenek);
-  if (grafikler[id]) { grafikler[id].data = veri; grafikler[id].options = secenek; grafikler[id].update(); }
-  else grafikler[id] = new Chart(document.getElementById(id), {type: "line", data: veri, options: secenek});
+  if (grafikler[id]) { grafikler[id].data = veri; grafikler[id].options = secenek; boya(secenek, grafikler[id]); grafikler[id].update(); }
+  else { grafikler[id] = new Chart(document.getElementById(id), {type: "line", data: veri, options: secenek}); boya(secenek, grafikler[id]); grafikler[id].update("none"); }
 }
-
 function seyrelt(a, en) { if (a.length <= en) return a; const k = Math.ceil(a.length / en); return a.filter((_, i) => i % k === 0 || i === a.length - 1); }
 
 async function yukle() {
@@ -173,10 +304,10 @@ async function yukle() {
     const bas = Date.now() - saatAraligi * 3600000, son2 = Date.now();
     const satir = await getir("select=olusturma,sicaklik,nem&olusturma=gte." + encodeURIComponent(new Date(bas).toISOString()) + "&order=olusturma.asc", true);
     const k = seyrelt(satir, 700);
-    grafikCiz("gSic", "bos1", k.map(r => ({x: +new Date(r.olusturma), y: Number(r.sicaklik)})), bas, son2, renk, null, saatAraligi);
-    grafikCiz("gNem", "bos2", k.map(r => ({x: +new Date(r.olusturma), y: Number(r.nem)})), bas, son2, null, NEMR, saatAraligi);
+    grafikCiz("gSic", "bos1", k.map(r => ({x: +new Date(r.olusturma), y: Number(r.sicaklik)})), bas, son2, renk, saatAraligi);
+    grafikCiz("gNem", "bos2", k.map(r => ({x: +new Date(r.olusturma), y: Number(r.nem)})), bas, son2, null, saatAraligi);
   } catch (e) {
-    uy.style.display = "block"; uy.textContent = "Veriye ulaşılamadı. Sayfayı yenile ya da biraz sonra tekrar dene.";
+    console.error(e); uy.style.display = "block"; uy.textContent = "Veriye ulaşılamadı. Sayfayı yenile ya da biraz sonra tekrar dene.";
   }
 }
 
@@ -186,9 +317,8 @@ document.getElementById("sekmeler").onclick = e => {
   document.querySelectorAll("#sekmeler button").forEach(x => x.classList.toggle("aktif", x === b));
   yukle();
 };
-function saatYaz() { document.getElementById("saat").textContent = fTarih.format(new Date()) + "  " + new Intl.DateTimeFormat("tr-TR", {timeZone: TZ, hour: "2-digit", minute: "2-digit", second: "2-digit"}).format(new Date()); if (manuel === null && geceMi() !== document.body.classList.contains("gece")) temaUygula(); }
-saatYaz(); setInterval(saatYaz, 1000);
-temaUygula(); yukle(); setInterval(yukle, 60000);
+yildizlariCiz(); gokGuncelle(); setInterval(gokGuncelle, 1000);
+yukle(); setInterval(yukle, 60000);
 </script>
 </body>
 </html>
