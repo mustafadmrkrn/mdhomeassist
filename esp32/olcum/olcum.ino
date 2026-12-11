@@ -192,7 +192,7 @@ void setup() {
   WiFi.mode(WIFI_STA);
   WiFi.setAutoReconnect(true);
   WiFi.begin(WIFI_ADI, WIFI_SIFRE);
-  configTime(3 * 3600, 0, "pool.ntp.org");
+  configTime(3 * 3600, 0, "pool.ntp.org", "time.google.com");
 }
 
 void loop() {
