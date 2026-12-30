@@ -60,6 +60,26 @@ td{padding:9px 8px;border-top:1px solid var(--line)}
   .deger{font-size:50px}
   .kutu{height:220px}
 }
+
+.ana{display:flex;gap:8px;margin:0 0 16px}
+.ana button{border:1px solid var(--line);background:var(--card);backdrop-filter:blur(12px);color:var(--ink);border-radius:14px;padding:11px 22px;font-size:15px;font-weight:700;letter-spacing:.06em;cursor:pointer}
+.ana button.aktif{background:var(--accent);border-color:var(--accent);color:#fff}
+[hidden]{display:none!important}
+.cihazlar{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-bottom:14px}
+.cihaz{padding:18px 20px}
+.cihaz h3{margin:0;font-size:18px}
+.cihaz .alt{color:var(--mut);font-size:13px;margin-top:2px}
+.cihaz .bas{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:14px}
+.rozet{display:inline-block;font-size:12px;padding:4px 12px;border-radius:999px;color:#fff;font-weight:700;white-space:nowrap}
+.cevrimici{background:#16a34a}.cevrimdisi{background:#6b7280}
+.buyuk{font-size:44px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.buyuk small{font-size:18px;color:var(--mut);margin-left:3px}
+.cubuk{height:10px;border-radius:999px;background:rgba(127,127,127,.25);margin:10px 0 14px;overflow:hidden}
+.cubuk i{display:block;height:100%;border-radius:999px;transition:width .6s}
+.izgara{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.izgara div{font-size:12px;color:var(--mut)}
+.izgara b{display:block;font-size:17px;color:var(--ink);font-variant-numeric:tabular-nums}
+.pompa-acik{color:#0891b2}
 </style>
 </head>
 <body class="faz-gece">
@@ -103,8 +123,14 @@ td{padding:9px 8px;border-top:1px solid var(--line)}
   </aside>
 
   <main class="sag">
+    <div class="ana" id="ana">
+      <button data-v="ev" class="aktif">MD Homes</button>
+      <button data-v="okul">MD Schools</button>
+    </div>
+
     <div class="uyari" id="uyari"></div>
 
+    <div id="evGorunum">
     <div class="sekmeler" id="sekmeler">
       <button data-s="24" class="aktif">24 Saat</button>
       <button data-s="168">7 Gün</button>
@@ -140,12 +166,37 @@ td{padding:9px 8px;border-top:1px solid var(--line)}
         <tbody id="tablo"><tr><td colspan="4" style="color:var(--mut)">Yükleniyor...</td></tr></tbody>
       </table>
     </section>
+    </div>
+
+    <div id="okulGorunum" hidden>
+      <div class="uyari" id="uyari2"></div>
+      <h2 class="baslik">YÖNETTİĞİM CİHAZLAR</h2>
+      <div class="cihazlar" id="cihazlar"><div class="kart cihaz" style="color:var(--mut)">Yükleniyor...</div></div>
+      <section class="kart olcum">
+        <div class="ust">
+          <div>
+            <div class="etiket">Toprak nemi · son 24 saat</div>
+            <div class="deger"><span id="tn">--</span><small>%</small></div>
+          </div>
+          <div class="sagbilgi" id="tnZaman">&nbsp;</div>
+        </div>
+        <div class="kutu"><canvas id="gToprak"></canvas><div class="bos" id="bos3">Bu aralıkta henüz ölçüm yok</div></div>
+      </section>
+      <section class="kart olcum">
+        <h2 class="baslik">SON KAYITLAR</h2>
+        <table>
+          <thead><tr><th>Saat</th><th>Cihaz</th><th>Toprak</th><th>Hava</th><th>Pompa</th></tr></thead>
+          <tbody id="okulTablo"><tr><td colspan="5" style="color:var(--mut)">Yükleniyor...</td></tr></tbody>
+        </table>
+      </section>
+    </div>
   </main>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 <script>
 const API = "https://jjvjqcfvqsdmmuaesdho.supabase.co/rest/v1/olcumler";
+const API_OKUL = "https://jjvjqcfvqsdmmuaesdho.supabase.co/rest/v1/sulama_olcum";
 const KEY = "sb_publishable_e7NKsTflqWc7ttu3ZIM0pA_n91MYqkJ";
 const TZ = "Europe/Istanbul";
 // Gün doğumu ve batımı için konum (İstanbul). Başka şehir için değiştir.
@@ -247,12 +298,12 @@ Chart.register({id: "esikler", afterDatasetsDraw(c) {
   ctx.restore();
 }});
 
-async function getir(sorgu, sayfali) {
+async function getir(sorgu, sayfali, url = API) {
   const bas = {apikey: KEY};
-  if (!sayfali) { const r = await fetch(API + "?" + sorgu, {headers: bas}); if (!r.ok) throw new Error(r.status); return r.json(); }
+  if (!sayfali) { const r = await fetch(url + "?" + sorgu, {headers: bas}); if (!r.ok) throw new Error(r.status); return r.json(); }
   let hepsi = [];
   for (let o = 0, s = 0; s < 20; s++, o += 1000) {
-    const r = await fetch(API + "?" + sorgu, {headers: {...bas, "Range-Unit": "items", Range: o + "-" + (o + 999)}});
+    const r = await fetch(url + "?" + sorgu, {headers: {...bas, "Range-Unit": "items", Range: o + "-" + (o + 999)}});
     if (!r.ok) throw new Error(r.status);
     const p = await r.json(); hepsi = hepsi.concat(p);
     if (p.length < 1000) break;
@@ -317,6 +368,73 @@ document.getElementById("sekmeler").onclick = e => {
   document.querySelectorAll("#sekmeler button").forEach(x => x.classList.toggle("aktif", x === b));
   yukle();
 };
+
+/* ---- MD Schools: yönettiğim cihazlar ---- */
+const CEVRIMICI_DK = 2;
+const nemRenk = n => n < 35 ? "#dc2626" : n < 45 ? "#f59e0b" : "#16a34a";
+const esc = t => String(t).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+function pompaYazi(r) { return r.pompa ? (r.manuel ? "Açık (manuel)" : "Açık") : "Kapalı"; }
+
+async function okulYukle() {
+  const uy = document.getElementById("uyari2");
+  try {
+    const bas = Date.now() - 24 * 3600000;
+    const q = "select=olusturma,cihaz,sicaklik,hava_nem,toprak_nem,toprak_ham,pompa,manuel&olusturma=gte." + encodeURIComponent(new Date(bas).toISOString()) + "&order=olusturma.desc";
+    const satir = await getir(q, true, API_OKUL);
+    uy.style.display = "none";
+    const kutu = document.getElementById("cihazlar");
+    if (!satir.length) {
+      kutu.innerHTML = "<div class='kart cihaz' style='color:var(--mut)'>Son 24 saatte cihaz verisi yok. Sulama cihazı açılıp veri gönderince burada görünecek.</div>";
+      document.getElementById("okulTablo").innerHTML = "<tr><td colspan='5' style='color:var(--mut)'>Henüz kayıt yok.</td></tr>";
+      grafikCiz("gToprak", "bos3", [], bas, Date.now(), null, 24);
+      return;
+    }
+    const gruplar = {};
+    satir.forEach(r => { (gruplar[r.cihaz] = gruplar[r.cihaz] || []).push(r); });
+    const adlar = Object.keys(gruplar).sort();
+    kutu.innerHTML = adlar.map(ad => {
+      const r = gruplar[ad][0], d = new Date(r.olusturma), dk = Math.round((Date.now() - d) / 60000);
+      const on = dk <= CEVRIMICI_DK, n = r.toprak_nem == null ? null : Number(r.toprak_nem);
+      return "<div class='kart cihaz'><div class='bas'><div><h3>" + esc(ad) + "</h3><div class='alt'>Akıllı sulama · ESP32</div></div>" +
+        "<span class='rozet " + (on ? "cevrimici" : "cevrimdisi") + "'>" + (on ? "Çevrimiçi" : "Çevrimdışı") + "</span></div>" +
+        "<div class='etiket'>Toprak nemi</div><div class='buyuk' style='color:" + (n == null ? "var(--ink)" : nemRenk(n)) + "'>" + (n == null ? "--" : n) + "<small>%</small></div>" +
+        "<div class='cubuk'><i style='width:" + (n == null ? 0 : n) + "%;background:" + (n == null ? "#999" : nemRenk(n)) + "'></i></div>" +
+        "<div class='izgara'><div>Pompa<b class='" + (r.pompa ? "pompa-acik" : "") + "'>" + pompaYazi(r) + "</b></div>" +
+        "<div>Sıcaklık<b>" + (r.sicaklik == null ? "--" : Number(r.sicaklik).toFixed(1) + " °C") + "</b></div>" +
+        "<div>Hava nemi<b>" + (r.hava_nem == null ? "--" : Number(r.hava_nem).toFixed(0) + " %") + "</b></div></div>" +
+        "<div class='alt' style='margin-top:12px'>Son veri: " + fKisa.format(d) + " · " + (dk < 1 ? "az önce" : dk + " dk önce") + "</div></div>";
+    }).join("");
+
+    const ilk = satir[0];
+    document.getElementById("tn").textContent = ilk.toprak_nem == null ? "--" : ilk.toprak_nem;
+    document.getElementById("tnZaman").textContent = adlar.length > 1 ? adlar.length + " cihaz" : ilk.cihaz;
+    const nokta = seyrelt(satir.filter(r => r.toprak_nem != null).reverse(), 700).map(r => ({x: +new Date(r.olusturma), y: Number(r.toprak_nem)}));
+    grafikCiz("gToprak", "bos3", nokta, bas, Date.now(), nemRenk, 24);
+
+    document.getElementById("okulTablo").innerHTML = satir.slice(0, 12).map(r => {
+      const x = new Date(r.olusturma);
+      return "<tr><td>" + fSaat.format(x) + "</td><td>" + esc(r.cihaz) + "</td><td style='font-weight:700;color:" + (r.toprak_nem == null ? "inherit" : nemRenk(Number(r.toprak_nem))) + "'>" + (r.toprak_nem == null ? "--" : r.toprak_nem + " %") + "</td><td>" +
+        (r.sicaklik == null ? "--" : Number(r.sicaklik).toFixed(1) + " °C") + " · " + (r.hava_nem == null ? "--" : Number(r.hava_nem).toFixed(0) + " %") + "</td><td>" + pompaYazi(r) + "</td></tr>";
+    }).join("");
+  } catch (e) {
+    console.error(e); uy.style.display = "block"; uy.textContent = "Cihaz verisine ulaşılamadı. Sayfayı yenile ya da biraz sonra tekrar dene.";
+  }
+}
+
+let gorunum = "ev", okulZaman = null;
+document.getElementById("ana").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  gorunum = b.dataset.v;
+  document.querySelectorAll("#ana button").forEach(x => x.classList.toggle("aktif", x === b));
+  document.getElementById("evGorunum").hidden = gorunum !== "ev";
+  document.getElementById("okulGorunum").hidden = gorunum !== "okul";
+  document.getElementById("uyari").hidden = gorunum !== "ev";
+  clearInterval(okulZaman);
+  if (gorunum === "okul") { okulYukle(); okulZaman = setInterval(okulYukle, 15000); }
+  else yukle();
+  history.replaceState(null, "", gorunum === "okul" ? "#schools" : location.pathname);
+};
+if (location.hash === "#schools") document.querySelector('#ana button[data-v="okul"]').click();
 yildizlariCiz(); gokGuncelle(); setInterval(gokGuncelle, 1000);
 yukle(); setInterval(yukle, 60000);
 </script>
