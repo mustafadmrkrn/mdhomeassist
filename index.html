@@ -80,6 +80,32 @@ td{padding:9px 8px;border-top:1px solid var(--line)}
 .izgara div{font-size:12px;color:var(--mut)}
 .izgara b{display:block;font-size:17px;color:var(--ink);font-variant-numeric:tabular-nums}
 .pompa-acik{color:#0891b2}
+
+.pinsatir{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.pinsatir label{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mut);letter-spacing:.06em}
+.pinsatir input{width:150px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:9px 12px;font-size:15px}
+.komutmesaj{font-size:14px;font-weight:600}
+.komutmesaj.ok{color:#16a34a}.komutmesaj.hata{color:#dc2626}
+.kdev{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.kdev:first-child{border-top:0;margin-top:0;padding-top:0}
+.kdev h3{margin:0 0 10px;font-size:17px}
+.kdev h4{margin:16px 0 8px;font-size:13px;letter-spacing:.08em;color:var(--mut);font-weight:600}
+.kmod{border-radius:14px;padding:10px 14px;margin-bottom:12px;display:grid;gap:2px;font-size:13px}
+.kmod b{font-size:16px}
+.kmod.oto{background:rgba(22,163,74,.16);border:1px solid rgba(22,163,74,.5)}
+.kmod.dur{background:rgba(220,38,38,.14);border:1px solid rgba(220,38,38,.5)}
+.kbtn{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
+.kbtn button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 16px;font-size:14px;font-weight:700;cursor:pointer}
+.kbtn button.yesil{background:#16a34a;border-color:#16a34a;color:#fff}
+.kbtn button.kirmizi{background:#dc2626;border-color:#dc2626;color:#fff}
+.kbtn button.kirli{background:var(--accent);border-color:var(--accent);color:#fff}
+.kbtn button:disabled{opacity:.4;cursor:not-allowed}
+.ks{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px;font-size:14px}
+.ks input[type=time],.ks input[type=number]{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:7px 10px;font-size:15px}
+.ks input[type=number]{width:84px}
+.ks label{display:flex;gap:6px;align-items:center}
+.ks .sil{border:0;background:none;color:#dc2626;font-size:22px;cursor:pointer;line-height:1}
+.knot{font-size:12px;color:var(--mut)}
 </style>
 </head>
 <body class="faz-gece">
@@ -172,6 +198,14 @@ td{padding:9px 8px;border-top:1px solid var(--line)}
       <div class="uyari" id="uyari2"></div>
       <h2 class="baslik">YÖNETTİĞİM CİHAZLAR</h2>
       <div class="cihazlar" id="cihazlar"><div class="kart cihaz" style="color:var(--mut)">Yükleniyor...</div></div>
+      <section class="kart olcum" id="kontrolKart">
+        <h2 class="baslik">SULAMA KONTROLÜ</h2>
+        <div class="pinsatir">
+          <label>PIN <input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="Kontrol PIN'i"></label>
+          <span id="komutMesaj" class="komutmesaj"></span>
+        </div>
+        <div id="kontrol"><div class="knot">Yükleniyor...</div></div>
+      </section>
       <section class="kart olcum">
         <div class="ust">
           <div>
@@ -197,6 +231,8 @@ td{padding:9px 8px;border-top:1px solid var(--line)}
 <script>
 const API = "https://jjvjqcfvqsdmmuaesdho.supabase.co/rest/v1/olcumler";
 const API_OKUL = "https://jjvjqcfvqsdmmuaesdho.supabase.co/rest/v1/sulama_olcum";
+const API_KOMUT = "https://jjvjqcfvqsdmmuaesdho.supabase.co/rest/v1/cihaz_komut";
+const RPC_KOMUT = "https://jjvjqcfvqsdmmuaesdho.supabase.co/rest/v1/rpc/komut_ayarla";
 const KEY = "sb_publishable_e7NKsTflqWc7ttu3ZIM0pA_n91MYqkJ";
 const TZ = "Europe/Istanbul";
 // Gün doğumu ve batımı için konum (İstanbul). Başka şehir için değiştir.
@@ -373,15 +409,17 @@ document.getElementById("sekmeler").onclick = e => {
 const CEVRIMICI_DK = 2;
 const nemRenk = n => n < 35 ? "#dc2626" : n < 45 ? "#f59e0b" : "#16a34a";
 const esc = t => String(t).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
-function pompaYazi(r) { return r.pompa ? (r.manuel ? "Açık (manuel)" : "Açık") : "Kapalı"; }
+const KAYNAK = {dokunma: "dokunmatik", takvim: "takvim"};
+function pompaYazi(r) { return r.pompa ? (KAYNAK[r.kaynak] ? "Açık (" + KAYNAK[r.kaynak] + ")" : (r.manuel ? "Açık (manuel)" : "Açık")) : "Kapalı"; }
 
 async function okulYukle() {
   const uy = document.getElementById("uyari2");
   try {
     const bas = Date.now() - 24 * 3600000;
-    const q = "select=olusturma,cihaz,sicaklik,hava_nem,toprak_nem,toprak_ham,pompa,manuel&olusturma=gte." + encodeURIComponent(new Date(bas).toISOString()) + "&order=olusturma.desc";
+    const q = "select=olusturma,cihaz,sicaklik,hava_nem,toprak_nem,toprak_ham,pompa,manuel,modu,kaynak&olusturma=gte." + encodeURIComponent(new Date(bas).toISOString()) + "&order=olusturma.desc";
     const satir = await getir(q, true, API_OKUL);
     uy.style.display = "none";
+    await komutYukle();
     const kutu = document.getElementById("cihazlar");
     if (!satir.length) {
       kutu.innerHTML = "<div class='kart cihaz' style='color:var(--mut)'>Son 24 saatte cihaz verisi yok. Sulama cihazı açılıp veri gönderince burada görünecek.</div>";
@@ -402,7 +440,7 @@ async function okulYukle() {
         "<div class='izgara'><div>Pompa<b class='" + (r.pompa ? "pompa-acik" : "") + "'>" + pompaYazi(r) + "</b></div>" +
         "<div>Sıcaklık<b>" + (r.sicaklik == null ? "--" : Number(r.sicaklik).toFixed(1) + " °C") + "</b></div>" +
         "<div>Hava nemi<b>" + (r.hava_nem == null ? "--" : Number(r.hava_nem).toFixed(0) + " %") + "</b></div></div>" +
-        "<div class='alt' style='margin-top:12px'>Son veri: " + fKisa.format(d) + " · " + (dk < 1 ? "az önce" : dk + " dk önce") + "</div></div>";
+        "<div class='alt' style='margin-top:12px'>Mod: <b>" + (r.modu === "durdur" ? "Durduruldu" : "Otomatik") + "</b>" + (komut[ad] && r.modu && r.modu !== komut[ad].modu ? " · komut bekleniyor" : "") + "<br>Son veri: " + fKisa.format(d) + " · " + (dk < 1 ? "az önce" : dk + " dk önce") + "</div></div>";
     }).join("");
 
     const ilk = satir[0];
@@ -420,6 +458,86 @@ async function okulYukle() {
     console.error(e); uy.style.display = "block"; uy.textContent = "Cihaz verisine ulaşılamadı. Sayfayı yenile ya da biraz sonra tekrar dene.";
   }
 }
+
+/* ---- sulama kontrolü: mod ve manuel saatler ---- */
+const komut = {};   // cihaz -> {modu, kayitli, takvim:[{saat,sure,aktif}], kirli}
+const takvimOku = t => t ? t.split(";").map(x => { const [sa, su, ak] = x.split("-"); return {saat: sa, sure: +su, aktif: ak === "1"}; }) : [];
+const takvimYaz = a => a.map(x => x.saat + "-" + x.sure + "-" + (x.aktif ? 1 : 0)).join(";");
+const pinOku = () => document.getElementById("pin").value.trim();
+try { document.getElementById("pin").value = localStorage.getItem("sulamaPin") || ""; } catch (e) {}
+
+function komutMesaj(t, ok) { const m = document.getElementById("komutMesaj"); m.textContent = t; m.className = "komutmesaj " + (ok ? "ok" : "hata"); }
+
+function kontrolHtml(ad) {
+  const k = komut[ad], dur = k.modu === "durdur";
+  const satirlar = k.takvim.map((x, i) =>
+    "<div class='ks'><input type='time' value='" + esc(x.saat) + "' data-i='" + i + "' data-a='saat'>" +
+    "<input type='number' min='1' max='600' value='" + x.sure + "' data-i='" + i + "' data-a='sure'> sn" +
+    "<label><input type='checkbox' data-i='" + i + "' data-a='aktif'" + (x.aktif ? " checked" : "") + "> Açık</label>" +
+    "<button class='sil' data-e='sil' data-i='" + i + "' title='Sil'>×</button></div>").join("");
+  return "<div class='kdev' data-c='" + esc(ad) + "'><h3>" + esc(ad) + "</h3>" +
+    "<div class='kmod " + (dur ? "dur" : "oto") + "'><b>" + (dur ? "Tamamen durduruldu" : "Otomatik çalışıyor") + "</b><span>" +
+    (dur ? "Pompa kapalı. Nem sensörüne bakılmaz; saatler ve dokunmatik başlatma da çalışmaz."
+         : "Toprak nemi %35'in altına düşünce sular, %45'te durur. Aşağıdaki saatlerde nemden bağımsız da sular.") + "</span></div>" +
+    "<div class='kbtn'><button class='yesil' data-e='baslat'" + (dur ? "" : " disabled") + ">Sulamayı başlat (nemi izle)</button>" +
+    "<button class='kirmizi' data-e='durdur'" + (dur ? " disabled" : "") + ">Tamamen durdur</button></div>" +
+    "<h4>MANUEL SULAMA SAATLERİ</h4>" + (satirlar || "<div class='knot' style='margin-bottom:8px'>Henüz saat eklenmedi.</div>") +
+    "<div class='kbtn'><button data-e='ekle'" + (k.takvim.length >= 8 ? " disabled" : "") + ">+ Saat ekle</button>" +
+    "<button data-e='kaydet' class='" + (k.kirli ? "kirli" : "") + "'>Saatleri kaydet</button></div>" +
+    "<div class='knot'>Saat gelince pompa seçtiğin süre kadar çalışır (en fazla 600 sn). Durdurulmuş modda saatler çalışmaz.</div></div>";
+}
+function kontrolCiz() {
+  const adlar = Object.keys(komut).sort(), kutu = document.getElementById("kontrol");
+  kutu.innerHTML = adlar.length ? adlar.map(kontrolHtml).join("") : "<div class='knot'>Kontrol edilebilir cihaz yok.</div>";
+}
+async function komutYukle() {
+  if (Object.values(komut).some(k => k.kirli)) return;   // düzenleme sürerken ezme
+  try {
+    const r = await getir("select=cihaz,modu,takvim", false, API_KOMUT);
+    r.forEach(x => { komut[x.cihaz] = {modu: x.modu, kayitli: x.takvim, takvim: takvimOku(x.takvim), kirli: false}; });
+    kontrolCiz();
+  } catch (e) { console.error(e); }
+}
+async function komutGonder(ad, modu, takvim) {
+  const pin = pinOku();
+  if (!pin) { komutMesaj("Önce PIN'i yaz.", false); return; }
+  komutMesaj("Gönderiliyor...", true);
+  try {
+    const r = await fetch(RPC_KOMUT, {method: "POST", headers: {apikey: KEY, "Content-Type": "application/json"},
+      body: JSON.stringify({p_cihaz: ad, p_pin: pin, p_modu: modu, p_takvim: takvim})});
+    const c = await r.json();
+    const msj = {ok: "Kaydedildi. Cihaz birkaç saniye içinde uygular.", pin: "PIN yanlış.", kilit: "Çok fazla yanlış deneme. 5 dakika sonra tekrar dene.",
+      format: "Saat bilgisi geçersiz.", yok: "Bu cihaz için kontrol tanımlı değil."}[c] || "Beklenmeyen yanıt.";
+    komutMesaj(msj, c === "ok");
+    if (c === "ok") {
+      try { localStorage.setItem("sulamaPin", pin); } catch (e) {}
+      if (komut[ad]) komut[ad].kirli = false;
+      await komutYukle();
+    }
+  } catch (e) { console.error(e); komutMesaj("Gönderilemedi. İnternet bağlantını kontrol et.", false); }
+}
+document.getElementById("kontrol").addEventListener("click", e => {
+  const b = e.target.closest("button[data-e]"); if (!b || b.disabled) return;
+  const ad = b.closest(".kdev").dataset.c, k = komut[ad], i = +b.dataset.i;
+  switch (b.dataset.e) {
+    case "baslat": komutGonder(ad, "otomatik", k.kayitli); break;
+    case "durdur": komutGonder(ad, "durdur", k.kayitli); break;
+    case "ekle": k.takvim.push({saat: "08:00", sure: 20, aktif: true}); k.kirli = true; kontrolCiz(); break;
+    case "sil": k.takvim.splice(i, 1); k.kirli = true; kontrolCiz(); break;
+    case "kaydet": {
+      const bos = k.takvim.find(x => !/^\d\d:\d\d$/.test(x.saat) || !(x.sure >= 1 && x.sure <= 600));
+      if (bos) { komutMesaj("Her satır için saat seç, süre 1-600 sn olsun.", false); break; }
+      komutGonder(ad, k.modu, takvimYaz(k.takvim)); break;
+    }
+  }
+});
+document.getElementById("kontrol").addEventListener("input", e => {
+  const a = e.target.dataset.a; if (!a) return;
+  const ad = e.target.closest(".kdev").dataset.c, k = komut[ad], x = k.takvim[+e.target.dataset.i];
+  if (a === "aktif") x.aktif = e.target.checked; else if (a === "sure") x.sure = +e.target.value; else x.saat = e.target.value;
+  k.kirli = true;
+  e.target.closest(".kdev").querySelector("[data-e=kaydet]").classList.add("kirli");
+});
 
 let gorunum = "ev", okulZaman = null;
 document.getElementById("ana").onclick = e => {

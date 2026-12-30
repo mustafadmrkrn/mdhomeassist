@@ -28,3 +28,15 @@ Dış ölçü 150 × 85 × 44 mm. Ekran ve sensör ölçüleri varsayımdır, ba
 `index.html` GitHub Pages ile yayınlanır: https://mustafadmrkrn.github.io/mdhomeassist/
 
 Panel ölçümleri Supabase'teki `olcumler` tablosundan okur: anlık sıcaklık ve nem, 24 saat / 7 gün / 30 gün grafikleri ve son ölçümler. Saate göre gündüz ve gece teması otomatik değişir. ESP32 her 5 dakikada bir ölçümü aynı tabloya yazar.
+
+## MD Schools (sulama cihazlari)
+
+Web panelinde MD Schools sekmesi `sulama_olcum` tablosunu okur ve cihazlari listeler. Ayni sekmeden sulama kontrol edilir:
+
+- **Tamamen durdur**: pompa kapanir, nem sensorune bakilmaz, saatler ve dokunmatik baslatma da calismaz.
+- **Sulamayi baslat**: otomatik moda doner, toprak nemine gore sular.
+- **Manuel sulama saatleri**: secilen saatte, secilen sure kadar nemden bagimsiz sular.
+
+Komutlar `cihaz_komut` tablosuna `komut_ayarla` fonksiyonuyla ve PIN ile yazilir. PIN'in ozeti `cihaz_pin` tablosunda tutulur, anonim kullanici okuyamaz; 5 yanlis denemeden sonra 5 dakika kilitlenir. ESP32 komutu 10 saniyede bir `komut_al` ile sorgular.
+
+ESP32 kodu: `esp32/sulama/sulama.ino`. Yuklemeden once `WIFI_ADI` ve `WIFI_SIFRE` alanlarini doldur.
