@@ -169,7 +169,7 @@ bool kayitGonder() {
 
 void webGorevi(void*) {
   unsigned long sonKayit = 0, sonKomut = 0;
-  bool sonPompa = false, sonDurdur = false, ilk = true;
+  bool sonPompa = false, sonDurdur = false, ilk = true, sonBasari = true;
   for (;;) {
     if (WiFi.status() == WL_CONNECTED) {
       unsigned long simdi = millis();
@@ -178,8 +178,11 @@ void webGorevi(void*) {
         sonKomut = millis();
       }
       bool p = pompa, d = durdurModu;
-      if (ilk || p != sonPompa || d != sonDurdur || millis() - sonKayit >= GONDERIM_ARALIGI) {
-        if (kayitGonder()) ilk = false;
+      // hata olursa 10 sn sonra tekrar dene (sunucuyu her saniye yormasin)
+      bool tekrar = !sonBasari && millis() - sonKayit >= 10000UL;
+      if (ilk || tekrar || p != sonPompa || d != sonDurdur || millis() - sonKayit >= GONDERIM_ARALIGI) {
+        sonBasari = kayitGonder();
+        ilk = false;
         sonKayit = millis();
         sonPompa = p;
         sonDurdur = d;
