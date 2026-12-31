@@ -29,9 +29,9 @@ Dış ölçü 150 × 85 × 44 mm. Ekran ve sensör ölçüleri varsayımdır, ba
 
 Panel ölçümleri Supabase'teki `olcumler` tablosundan okur: anlık sıcaklık ve nem, 24 saat / 7 gün / 30 gün grafikleri ve son ölçümler. Saate göre gündüz ve gece teması otomatik değişir. ESP32 her 5 dakikada bir ölçümü aynı tabloya yazar.
 
-## MD Schools (sulama cihazlari)
+## MD Schools Garden (sulama cihazlari)
 
-Web panelinde MD Schools sekmesi `sulama_olcum` tablosunu okur ve cihazlari listeler. Ayni sekmeden sulama kontrol edilir:
+Web panelinde MD Schools Garden sekmesi `sulama_olcum` tablosunu okur ve cihazlari listeler. Ayni sekmeden sulama kontrol edilir:
 
 - **Tamamen durdur**: pompa kapanir, nem sensorune bakilmaz, saatler ve dokunmatik baslatma da calismaz.
 - **Sulamayi baslat**: otomatik moda doner, toprak nemine gore sular.
@@ -40,3 +40,11 @@ Web panelinde MD Schools sekmesi `sulama_olcum` tablosunu okur ve cihazlari list
 Komutlar `cihaz_komut` tablosuna `komut_ayarla` fonksiyonuyla ve PIN ile yazilir. PIN'in ozeti `cihaz_pin` tablosunda tutulur, anonim kullanici okuyamaz; 5 yanlis denemeden sonra 5 dakika kilitlenir. ESP32 komutu 10 saniyede bir `komut_al` ile sorgular.
 
 ESP32 kodu: `esp32/sulama/sulama.ino`. Yuklemeden once `WIFI_ADI` ve `WIFI_SIFRE` alanlarini doldur.
+
+## MD Schools Duba (NETA Duba)
+
+Web panelinin üçüncü sekmesi, NETA Duba deniz gözlem istasyonunun canlı panelidir (`duba.js`, `duba.css`). Veriyi Firebase Realtime Database'den okur: anlık değerler (`/duba/son`), dakikalık kayıtlar (`/duba/olcumler`) ve saatlik özetler (`/duba/saatlik`). Hava ve su sıcaklığı, nem, basınç, su berraklığı, su seviyesi, deniz durumu, pusula ve konum gösterilir. 24 saat / 7 gün / 30 gün grafikleri vardır. "Veri raporu al" düğmesi seçilen veriler ve zaman aralığı için PDF rapor, CSV ya da e-posta taslağı üretir.
+
+Duba'nın kendi sitesi ve kodu ayrı depoda, değişmeden çalışır: https://github.com/mustafadmrkrn/bioglowduba (panel: https://mustafadmrkrn.github.io/bioglowduba/). Bu sekme yalnızca okur; Firebase'e yazma anahtarı bu depoda yoktur.
+
+Doğrudan bağlantılar: `#garden` (sulama) ve `#duba`.

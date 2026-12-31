@@ -107,6 +107,7 @@ td{padding:9px 8px;border-top:1px solid var(--line)}
 .ks .sil{border:0;background:none;color:#dc2626;font-size:22px;cursor:pointer;line-height:1}
 .knot{font-size:12px;color:var(--mut)}
 </style>
+<link rel="stylesheet" href="duba.css">
 </head>
 <body class="faz-gece">
 <div class="duzen">
@@ -151,7 +152,8 @@ td{padding:9px 8px;border-top:1px solid var(--line)}
   <main class="sag">
     <div class="ana" id="ana">
       <button data-v="ev" class="aktif">MD Homes</button>
-      <button data-v="okul">MD Schools</button>
+      <button data-v="okul">MD Schools Garden</button>
+      <button data-v="duba">MD Schools Duba</button>
     </div>
 
     <div class="uyari" id="uyari"></div>
@@ -224,6 +226,8 @@ td{padding:9px 8px;border-top:1px solid var(--line)}
         </table>
       </section>
     </div>
+
+    <div id="dubaGorunum" hidden></div>
   </main>
 </div>
 
@@ -546,15 +550,19 @@ document.getElementById("ana").onclick = e => {
   document.querySelectorAll("#ana button").forEach(x => x.classList.toggle("aktif", x === b));
   document.getElementById("evGorunum").hidden = gorunum !== "ev";
   document.getElementById("okulGorunum").hidden = gorunum !== "okul";
+  document.getElementById("dubaGorunum").hidden = gorunum !== "duba";
   document.getElementById("uyari").hidden = gorunum !== "ev";
   clearInterval(okulZaman);
+  if (window.dubaKapat) dubaKapat();
   if (gorunum === "okul") { okulYukle(); okulZaman = setInterval(okulYukle, 15000); }
+  else if (gorunum === "duba") { if (window.dubaAc) dubaAc(); }
   else yukle();
-  history.replaceState(null, "", gorunum === "okul" ? "#schools" : location.pathname);
+  history.replaceState(null, "", gorunum === "okul" ? "#garden" : gorunum === "duba" ? "#duba" : location.pathname);
 };
-if (location.hash === "#schools") document.querySelector('#ana button[data-v="okul"]').click();
+if (location.hash === "#schools" || location.hash === "#garden") document.querySelector('#ana button[data-v="okul"]').click();
 yildizlariCiz(); gokGuncelle(); setInterval(gokGuncelle, 1000);
 yukle(); setInterval(yukle, 60000);
 </script>
+<script src="duba.js"></script>
 </body>
 </html>
